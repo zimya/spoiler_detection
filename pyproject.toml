@@ -1,0 +1,29 @@
+[project]
+name = "spoiler-detection"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "zimya", email = "57585727+zimya@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "accelerate>=1.16.0",
+    "captum>=0.9.0",
+    "datasets>=5.2.0",
+    "ipykernel>=7.4.0",
+    "kagglehub>=1.0.3",
+    "openai>=3.65.0",
+    "pandas>=3.1.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
+]
+
+[project.scripts]
+spoiler-detection = "spoiler_detection:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
