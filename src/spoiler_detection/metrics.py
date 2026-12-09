@@ -64,11 +64,14 @@ def find_optimal_threshold(
     y_true: np.ndarray,
     y_prob: np.ndarray,
     beta: float = 1.0,
+    min_th: float = 0.05,
+    max_th: float = 0.95,
 ) -> tuple[float, float]:
     """Find probability threshold on validation set maximizing F-beta score."""
     y_true = np.asarray(y_true, dtype=int)
     y_prob = np.asarray(y_prob, dtype=float)
-    candidates = np.unique(np.concatenate([np.linspace(0.05, 0.95, 181), y_prob]))
+    in_range = y_prob[(y_prob >= min_th) & (y_prob <= max_th)]
+    candidates = np.unique(np.concatenate([np.linspace(min_th, max_th, 141), in_range]))
     best_th = 0.5
     best_score = -1.0
     b2 = beta * beta
