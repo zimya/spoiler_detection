@@ -1,0 +1,129 @@
+Using device: mps
+[tfidf_lr] Best C=10.0 | Val PR-AUC=0.6874 | Time=1.05s
+
+[rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 30643.83it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[rbt3] Epoch 1/5 | train_loss=0.4182 | val_pr_auc=0.5751 | val_f1@0.5=0.4833 | val_p=0.5273 val_r=0.4462 | 10.9s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.26it/s]
+[rbt3] Epoch 2/5 | train_loss=0.2707 | val_pr_auc=0.6328 | val_f1@0.5=0.6107 | val_p=0.6061 val_r=0.6154 | 10.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 17.99it/s]
+[rbt3] Epoch 3/5 | train_loss=0.2108 | val_pr_auc=0.6643 | val_f1@0.5=0.5738 | val_p=0.6140 val_r=0.5385 | 10.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 29.16it/s]
+[rbt3] Epoch 4/5 | train_loss=0.1404 | val_pr_auc=0.6946 | val_f1@0.5=0.6225 | val_p=0.5465 val_r=0.7231 | 10.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 26.76it/s]
+[rbt3] Epoch 5/5 | train_loss=0.1228 | val_pr_auc=0.6915 | val_f1@0.5=0.6081 | val_p=0.5422 val_r=0.6923 | 10.0s
+[rbt3] Best Val PR-AUC=0.6946 saved to outputs/stage1/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 14271.45it/s]
+
+[roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 56923.31it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[roberta_base] Epoch 1/5 | train_loss=0.3538 | val_pr_auc=0.6593 | val_f1@0.5=0.6165 | val_p=0.6029 val_r=0.6308 | 37.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.43it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.43it/s]
+[roberta_base] Epoch 2/5 | train_loss=0.1875 | val_pr_auc=0.7523 | val_f1@0.5=0.7153 | val_p=0.6806 val_r=0.7538 | 36.9s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.83it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.83it/s]
+[roberta_base] Epoch 3/5 | train_loss=0.1317 | val_pr_auc=0.7457 | val_f1@0.5=0.6929 | val_p=0.7097 val_r=0.6769 | 36.7s
+[roberta_base] Epoch 4/5 | train_loss=0.0814 | val_pr_auc=0.7680 | val_f1@0.5=0.6963 | val_p=0.6714 val_r=0.7231 | 36.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.18it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.17it/s]
+[roberta_base] Epoch 5/5 | train_loss=0.0684 | val_pr_auc=0.7755 | val_f1@0.5=0.7077 | val_p=0.7077 val_r=0.7077 | 36.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.55it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.54it/s]
+[roberta_base] Best Val PR-AUC=0.7755 saved to outputs/stage1/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13386.50it/s]
+
+[roberta_large] Loading hfl/chinese-roberta-wwm-ext-large on mps ...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 50937.16it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext-large
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[roberta_large] Epoch 1/5 | train_loss=0.3869 | val_pr_auc=0.6122 | val_f1@0.5=0.5584 | val_p=0.4831 val_r=0.6615 | 119.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]
+[roberta_large] Epoch 2/5 | train_loss=0.1799 | val_pr_auc=0.7369 | val_f1@0.5=0.6912 | val_p=0.6620 val_r=0.7231 | 127.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]
+[roberta_large] Epoch 3/5 | train_loss=0.0985 | val_pr_auc=0.7587 | val_f1@0.5=0.6833 | val_p=0.7455 val_r=0.6308 | 133.6s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.19it/s]
+[roberta_large] Epoch 4/5 | train_loss=0.0758 | val_pr_auc=0.7770 | val_f1@0.5=0.6721 | val_p=0.7193 val_r=0.6308 | 135.9s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.19it/s]
+[roberta_large] Epoch 5/5 | train_loss=0.0628 | val_pr_auc=0.7774 | val_f1@0.5=0.6774 | val_p=0.7119 val_r=0.6462 | 138.4s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]
+[roberta_large] Best Val PR-AUC=0.7774 saved to outputs/stage1/models/roberta_large
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 11558.12it/s]
+
+=== Stage 1 模型对比总表 ===
+        model  th_f1  test_pr_auc  test_f1_05  test_f1_opt  gold_unw_f1_05  gold_ipw_pr_auc  cf_pr_auc  cf_acc_05  cf_trigger_fpr_05  cf_implicit_fnr_05
+     tfidf_lr 0.1495       0.7796      0.5217       0.6709          0.5000           0.7281     0.8886     0.5375             0.0000              0.9250
+         rbt3 0.7213       0.7173      0.6528       0.6504          0.7273           0.6717     0.9521     0.8750             0.0750              0.1750
+ roberta_base 0.2171       0.8286      0.7130       0.7231          0.7619           0.9328     0.9609     0.7750             0.0250              0.4250
+roberta_large 0.0500       0.8430      0.7080       0.7397          0.8182           0.9003     0.9900     0.8000             0.0000              0.4000
+=== TF-IDF + LR Top 15 Spoiler N-grams ===
+  direction ngram     coef
+spoiler (+)   喜欢你 4.974204
+spoiler (+)    欢你 4.974204
+spoiler (+)     字 4.594713
+spoiler (+)     三 4.335047
+spoiler (+)     后 4.239330
+spoiler (+)     手 4.106841
+spoiler (+)     名 3.996919
+spoiler (+)     终 3.927881
+spoiler (+)    三年 3.923178
+spoiler (+)    名字 3.835505
+spoiler (+)     镇 3.734957
+spoiler (+)     救 3.655996
+spoiler (+)    最后 3.636907
+spoiler (+)     主 3.492643
+spoiler (+)     记 3.481031
+[Captum LIG] Computing attributions for rbt3 on 6 counterfactual cases ...
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 15894.91it/s]
+[Captum LIG] Computing attributions for roberta_base on 6 counterfactual cases ...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 12139.20it/s]
+[Captum LIG] Computing attributions for roberta_large on 6 counterfactual cases ...
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 34522.11it/s]
+
+Saved Captum attributions to outputs/stage1/captum_case_attributions.csv
+Saved figures to outputs/stage1/figures

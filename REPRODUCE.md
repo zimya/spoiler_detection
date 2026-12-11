@@ -1,11 +1,11 @@
 # Plot-Aware Spoiler Detection for Chinese Movie Reviews
 
 End-to-end, reproducible Python pipeline for binary spoiler detection on Chinese short movie reviews (Douban & Mtime), covering:
-- **Stage 0**: Hybrid dataset construction (`DMSC.csv` + scraped OOD suspense films), plot-grounded LLM weak labeling, and human gold-set audit with Inverse Probability Weighting (IPW).
-- **Stage 1**: Single-movie capacity ladder (`TF-IDF + LR`, `hfl/rbt3`, `hfl/chinese-roberta-wwm-ext`, `hfl/chinese-roberta-wwm-ext-large`) on *Your Name* (`你的名字`), counterfactual stress testing, and `Captum` Integrated Gradients attribution.
+- **Stage 0**: Hybrid dataset construction (`DMSC.csv` + scraped OOD suspense films), 3-run plot-grounded LLM weak labeling (`1× medium + 2× high`), consensus/soft-label smoothing (`smooth_labels.py`), and human gold-set audit with Inverse Probability Weighting (IPW).
+- **Stage 1**: Single-movie capacity ladder (`TF-IDF + LR`, `hfl/rbt3`, `hfl/chinese-roberta-wwm-ext`, `hfl/chinese-roberta-wwm-ext-large`) on *Your Name* (`你的名字`) trained with instance-dependent soft targets, counterfactual stress testing, and `Captum` Integrated Gradients attribution.
 - **Stage 2**: Cross-movie generalization under strict movie-level group splits (fixed split + 3-Fold Group CV) evaluated on both an unseen in-domain film and untouched OOD suspense films.
 - **Stage 3**: Plot-context ablation comparing `(a) text_only` vs. `(b) official_synopsis` vs. `(c) full_plot` (with `truncation="only_second", max_length=512`), plus Wrong-Plot causal sanity checks.
-- **Stage 4**: Asymmetric cost optimization (`CE`, `Weighted CE (sqrt)`, `Weighted CE (full)`, `Focal Loss`) and threshold sweeping targeting `FNR <= 10%` (`Recall >= 0.90`).
+- **Stage 4**: Asymmetric cost optimization (`CE`, `Weighted CE (sqrt)`, `Weighted CE (full)`, `Focal Loss`, all supporting continuous soft targets) and threshold sweeping targeting `FNR <= 10%` (`Recall >= 0.90`).
 
 ---
 
@@ -15,12 +15,14 @@ End-to-end, reproducible Python pipeline for binary spoiler detection on Chinese
 spoiler_detection/
 ├── src/spoiler_detection/
 │   ├── douban.py                  # Douban Frodo API client & signing helper
+│   ├── losses.py                  # Soft-target CE, weighted CE & Focal losses
 │   └── metrics.py                 # Binary metrics (PR-AUC, F1, F2, kappa, IPW, thresholding)
 ├── sample_data.py                 # Stage 0: DMSC deduplication & 80/20 length-stratified sampling
 ├── douban_comments.py             # Stage 0: Douban short-comment scraper
 ├── mtime.py                       # Stage 0: Mtime short-comment scraper
 ├── prepare_scrape.py              # Stage 0: Merge & deduplicate scraped OOD reviews
 ├── label_spoilers.py              # Stage 0: Plot-grounded GPT weak labeling with checkpointing
+├── smooth_labels.py               # Stage 0: Merge 3 GPT runs into Maj3 + Soft-label table & audit
 ├── make_gold_set.py               # Stage 0: Blind gold-set sampling with IPW weights
 ├── eval_gold_set.py               # Stage 0: Unweighted & IPW-weighted human-vs-LLM evaluation
 ├── stage1_prepare.py              # Stage 1: Clean splits (gold-excluded) + 80 counterfactuals
@@ -52,7 +54,8 @@ Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long G
 
 - **If starting directly from the pre-labeled corpus (Stages 1–4)**: ensure the following files exist before running Stage 1:
   - `data/movies_meta.csv` (11 movies with `douban_desc` and verified `short_plot`)
-  - `data/labeled/all_labeled.csv` (31,910 GPT-labeled reviews)
+  - `data/labeled/all_labeled.csv` (31,910 smoothed 3-run GPT-labeled reviews with majority-vote `is_spoiler` and continuous `soft_label = vote_sum / 3.0`)
+  - *(Optional source runs for re-smoothing via `smooth_labels.py`: `all_labeled_medium.csv`, `all_labeled_2.csv`, `all_labeled_3.csv`)*
   - `data/gold/gold_key_private.csv` (300 blind-sampling keys & IPW weights; used strictly to exclude gold `sample_id`s from train/val/test)
   - `data/gold/gold_evaluated.csv` (human-evaluated gold subset with `human_label` and `ipw_weight`)
 - **If reproducing from raw files (Stage 0)**: you also need `data/DMSC.csv` (Kaggle Douban Movie Short Comments), raw scraped CSVs under `data/scrape/{movie}_{douban,mtime}.csv`, and `OPENAI_API_KEY` for `label_spoilers.py`.
@@ -77,12 +80,17 @@ Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long G
    ```
    Outputs `data/processed/scrape_merged.csv`.
 
-3. **Run plot-grounded LLM weak labeling** (requires `OPENAI_API_KEY`; supports incremental resume via `data/labeled/gpt_labels.jsonl`):
+3. **Run plot-grounded LLM weak labeling (3-run ensemble)** (requires `OPENAI_API_KEY`; supports incremental resume via JSONL):
+   Run once at `medium` (`all_labeled_medium.csv`) and twice at `high` (`all_labeled_2.csv`, `all_labeled_3.csv`), then merge into the consensus + soft-label table:
    ```bash
    export OPENAI_API_KEY="your-api-key"
-   PYTHONUNBUFFERED=1 .venv/bin/python label_spoilers.py
+   PYTHONUNBUFFERED=1 .venv/bin/python label_spoilers.py --reasoning-effort medium \
+     --jsonl data/labeled/gpt_labels.jsonl --output-csv data/labeled/all_labeled_medium.csv
+   PYTHONUNBUFFERED=1 .venv/bin/python label_spoilers.py --reasoning-effort high \
+     --jsonl data/labeled/gpt_labels_high.jsonl --output-csv data/labeled/all_labeled_2.csv
+   PYTHONUNBUFFERED=1 .venv/bin/python label_spoilers.py --reasoning-effort high \
+     --jsonl data/labeled/gpt_labels_high_3.jsonl --output-csv data/labeled/all_labeled_3.csv
    ```
-   Outputs `data/labeled/all_labeled.csv`.
 
 4. **Create blind human gold set** (300 stratified samples across 11 movies with IPW weights) and **evaluate human-vs-LLM agreement** after filling `human_label` (`0`/`1`) in `data/gold/gold_to_label.csv`:
    ```bash
@@ -91,19 +99,26 @@ Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long G
    ```
    Outputs `data/gold/gold_evaluated.csv` and `data/gold/disagreements.csv` (pass `--strict` to enforce 100% completion).
 
+5. **Smooth the 3 weak-labeling runs and audit against human gold**:
+   Merges `all_labeled_medium.csv`, `all_labeled_2.csv`, and `all_labeled_3.csv` into `data/labeled/all_labeled.csv` (`is_spoiler` = 3-run majority `>=2/3`, `soft_label = vote_sum / 3.0`), without altering `gold_key_private.csv` or `gold_evaluated.csv`.
+   ```bash
+   .venv/bin/python smooth_labels.py
+   ```
+   Outputs `data/labeled/all_labeled.csv`, `data/gold/gold_smoothed_audit.csv`, and `data/gold/disagreements_maj3.csv`.
+
 ---
 
 ### Stage 1: Single-Movie Capacity & Shortcut Study (*Your Name* / `你的名字`)
 
 1. **Build zero-leakage splits & 80-item counterfactual stress set**:
-   Excludes all 27 *Your Name* gold `sample_id`s, stratifies remaining 2,973 reviews into `train` (2,081) / `val` (446) / `test` (446), exports the 27 human gold rows, and generates 80 counterfactuals (40 trigger-word non-spoilers + 40 implicit spoilers).
+   Excludes all 27 *Your Name* gold `sample_id`s, stratifies remaining 2,973 reviews into `train` (2,081, 302 Maj3 positives) / `val` (446, 65) / `test` (446, 65), exports the 27 human gold rows, and generates 80 counterfactuals (40 trigger-word non-spoilers + 40 implicit spoilers).
    ```bash
    .venv/bin/python stage1_prepare.py
    ```
    Outputs `data/stage1/{train,val,test,gold_your_name,counterfactual_your_name}.csv`.
 
 2. **Train and evaluate the 4-model ladder** (`tfidf_lr`, `rbt3`, `roberta_base`, `roberta_large`):
-   Selects checkpoints by `Val PR-AUC` and evaluates on Test, Human Gold (Unweighted & IPW), and Counterfactuals.
+   Neural models train against `soft_label` (`{0, 1/3, 2/3, 1}`) via `SoftCrossEntropyLoss`, select checkpoints by `Val PR-AUC` (against Maj3 `is_spoiler`), and evaluate on Test, Human Gold (Unweighted & IPW), and Counterfactuals.
    ```bash
    PYTHONUNBUFFERED=1 .venv/bin/python stage1_train_eval.py --models tfidf_lr rbt3 roberta_base roberta_large
    ```
@@ -130,7 +145,7 @@ Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long G
    Outputs `data/stage2/ood_{test,gold}.csv`, `data/stage2/split_manifest.json`, and `data/stage2/fold{1,2,3}/{train,val,id_test,id_gold}.csv`.
 
 2. **Train and evaluate text-only models on the fixed split (`fold1`) first**:
-   Uses `label_smoothing=0.05`, `weight_decay=0.02`, half-epoch Val `PR-AUC` early stopping, `max_length=384`, and `C in {0.1..2.0}` for `tfidf_lr`.
+   Neural models train on `soft_label` with `label_smoothing=0.05` (`SoftCrossEntropyLoss`), `weight_decay=0.02`, half-epoch Val `PR-AUC` early stopping, `max_length=384`, and `C in {0.1..2.0}` for `tfidf_lr`.
    ```bash
    PYTHONUNBUFFERED=1 .venv/bin/python stage2_train_eval.py --folds fold1 --models tfidf_lr rbt3 roberta_base
    ```
@@ -178,7 +193,7 @@ Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long G
 
 ### Stage 4: Asymmetric Cost Optimization & Low-FNR (`FNR <= 10%`) Evaluation
 
-Compares 4 loss functions (`ce`, `weighted_ce_sqrt`, `weighted_ce_full`, `focal`) on `rbt3_full_plot` and `roberta_text_only`, evaluating `PR-AUC`, `F2-score`, `Brier Score`, and the non-spoiler masking cost (`FPR`) at the `Recall >= 0.90` (`FNR <= 10%`) operating point.
+Compares 4 soft-target loss functions (`ce`, `weighted_ce_sqrt`, `weighted_ce_full`, `focal`) on `rbt3_full_plot` and `roberta_text_only`, evaluating `PR-AUC`, `F2-score`, `Brier Score`, and the non-spoiler masking cost (`FPR`) at the `Recall >= 0.90` (`FNR <= 10%`) operating point.
 
 1. **Run `fold1` across both tracks and all 4 losses**:
    ```bash
@@ -215,7 +230,7 @@ Compares 4 loss functions (`ce`, `weighted_ce_sqrt`, `weighted_ce_full`, `focal`
 
 | Stage | Summary CSV | Key Figures |
 | :--- | :--- | :--- |
-| Stage 0 | `data/gold/gold_evaluated.csv`, `data/gold/disagreements.csv` | — |
+| Stage 0 | `data/gold/gold_evaluated.csv`, `data/gold/gold_smoothed_audit.csv`, `data/gold/disagreements_maj3.csv` | — |
 | Stage 1 | `outputs/stage1/metrics_summary.csv`, `outputs/stage1/captum_case_attributions.csv` | `outputs/stage1/figures/stage1_{model_comparison,pr_curves,captum_attributions}.svg` |
 | Stage 2 | `outputs/stage2/cv_summary.csv`, `outputs/stage2/per_movie_metrics.csv` | `outputs/stage2/figures/stage2_{fixed_comparison,3fold_cv,per_movie_ood}.svg` |
 | Stage 3 | `outputs/stage3/cv_summary.csv`, `outputs/stage3/per_movie_metrics.csv` | `outputs/stage3/figures/stage3_{fold1_ablation,3fold_ablation,wrong_plot_check}.svg` |

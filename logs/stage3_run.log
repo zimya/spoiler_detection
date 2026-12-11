@@ -1,0 +1,486 @@
+Using device: mps
+
+[fold1][official_synopsis][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 49503.59it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold1][official_synopsis][rbt3] only_second>512 trunc: train=122/7500 (1.63%), val=0/2973 (0.00%)
+[fold1][official_synopsis][rbt3] Ep 0.50/4 | loss=0.3946 | val_pr_auc=0.1870 | val_f1@0.5=0.0535 | 80.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 29.66it/s]
+[fold1][official_synopsis][rbt3] Ep 1.00/4 | loss=0.3070 | val_pr_auc=0.3311 | val_f1@0.5=0.3625 | 83.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 26.56it/s]
+[fold1][official_synopsis][rbt3] Ep 1.50/4 | loss=0.2760 | val_pr_auc=0.3134 | val_f1@0.5=0.2815 | 79.7s
+[fold1][official_synopsis][rbt3] Ep 2.00/4 | loss=0.2566 | val_pr_auc=0.3362 | val_f1@0.5=0.3702 | 83.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 35.17it/s]
+[fold1][official_synopsis][rbt3] Ep 2.50/4 | loss=0.2249 | val_pr_auc=0.3015 | val_f1@0.5=0.3148 | 84.1s
+[fold1][official_synopsis][rbt3] Ep 3.00/4 | loss=0.2251 | val_pr_auc=0.3224 | val_f1@0.5=0.3683 | 86.8s
+[fold1][official_synopsis][rbt3] Ep 3.50/4 | loss=0.1976 | val_pr_auc=0.3111 | val_f1@0.5=0.3606 | 85.0s
+[fold1][official_synopsis][rbt3] Ep 4.00/4 | loss=0.1951 | val_pr_auc=0.3184 | val_f1@0.5=0.3687 | 81.9s
+[fold1][official_synopsis][rbt3] Best Val PR-AUC=0.3362 saved to outputs/stage3/fold1/official_synopsis/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 12402.10it/s]
+[fold1][official_synopsis][rbt3] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold1][official_synopsis][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 47153.64it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold1][official_synopsis][roberta_base] only_second>512 trunc: train=122/7500 (1.63%), val=0/2973 (0.00%)
+[fold1][official_synopsis][roberta_base] Ep 0.50/4 | loss=0.4041 | val_pr_auc=0.2238 | val_f1@0.5=0.0000 | 359.6s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.13it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.13it/s]
+[fold1][official_synopsis][roberta_base] Ep 1.00/4 | loss=0.3106 | val_pr_auc=0.4561 | val_f1@0.5=0.4820 | 406.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.08s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.08s/it]
+[fold1][official_synopsis][roberta_base] Ep 1.50/4 | loss=0.2548 | val_pr_auc=0.4909 | val_f1@0.5=0.3861 | 403.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]
+[fold1][official_synopsis][roberta_base] Ep 2.00/4 | loss=0.2373 | val_pr_auc=0.4770 | val_f1@0.5=0.4345 | 401.5s
+[fold1][official_synopsis][roberta_base] Ep 2.50/4 | loss=0.1927 | val_pr_auc=0.5047 | val_f1@0.5=0.4667 | 381.6s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.29it/s]
+[fold1][official_synopsis][roberta_base] Ep 3.00/4 | loss=0.1992 | val_pr_auc=0.5113 | val_f1@0.5=0.4702 | 365.5s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]
+[fold1][official_synopsis][roberta_base] Ep 3.50/4 | loss=0.1766 | val_pr_auc=0.4922 | val_f1@0.5=0.4533 | 364.5s
+[fold1][official_synopsis][roberta_base] Ep 4.00/4 | loss=0.1741 | val_pr_auc=0.4934 | val_f1@0.5=0.4542 | 327.2s
+[fold1][official_synopsis][roberta_base] Best Val PR-AUC=0.5113 saved to outputs/stage3/fold1/official_synopsis/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10849.01it/s]
+[fold1][official_synopsis][roberta_base] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold1][full_plot][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 51839.71it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold1][full_plot][rbt3] only_second>512 trunc: train=10/7500 (0.13%), val=0/2973 (0.00%)
+[fold1][full_plot][rbt3] Ep 0.50/4 | loss=0.3789 | val_pr_auc=0.2560 | val_f1@0.5=0.1614 | 65.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 22.25it/s]
+[fold1][full_plot][rbt3] Ep 1.00/4 | loss=0.2972 | val_pr_auc=0.3515 | val_f1@0.5=0.2620 | 58.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 21.15it/s]
+[fold1][full_plot][rbt3] Ep 1.50/4 | loss=0.2574 | val_pr_auc=0.3189 | val_f1@0.5=0.2560 | 59.3s
+[fold1][full_plot][rbt3] Ep 2.00/4 | loss=0.2515 | val_pr_auc=0.3505 | val_f1@0.5=0.3406 | 61.9s
+[fold1][full_plot][rbt3] Ep 2.50/4 | loss=0.2175 | val_pr_auc=0.3585 | val_f1@0.5=0.3490 | 64.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 30.85it/s]
+[fold1][full_plot][rbt3] Ep 3.00/4 | loss=0.2207 | val_pr_auc=0.3204 | val_f1@0.5=0.3104 | 65.0s
+[fold1][full_plot][rbt3] Ep 3.50/4 | loss=0.1990 | val_pr_auc=0.3145 | val_f1@0.5=0.2671 | 65.1s
+[fold1][full_plot][rbt3] Ep 4.00/4 | loss=0.1968 | val_pr_auc=0.3247 | val_f1@0.5=0.3062 | 65.2s
+[fold1][full_plot][rbt3] Best Val PR-AUC=0.3585 saved to outputs/stage3/fold1/full_plot/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 12050.17it/s]
+[fold1][full_plot][rbt3] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+[fold1][full_plot][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 53493.98it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold1][full_plot][roberta_base] only_second>512 trunc: train=10/7500 (0.13%), val=0/2973 (0.00%)
+[fold1][full_plot][roberta_base] Ep 0.50/4 | loss=0.4336 | val_pr_auc=0.1656 | val_f1@0.5=0.0000 | 260.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.24it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.23it/s]
+[fold1][full_plot][roberta_base] Ep 1.00/4 | loss=0.3280 | val_pr_auc=0.3951 | val_f1@0.5=0.2944 | 263.9s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.90it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.90it/s]
+[fold1][full_plot][roberta_base] Ep 1.50/4 | loss=0.2630 | val_pr_auc=0.4683 | val_f1@0.5=0.1649 | 282.6s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.34it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.33it/s]
+[fold1][full_plot][roberta_base] Ep 2.00/4 | loss=0.2525 | val_pr_auc=0.5021 | val_f1@0.5=0.4777 | 293.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.93it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.92it/s]
+[fold1][full_plot][roberta_base] Ep 2.50/4 | loss=0.2077 | val_pr_auc=0.4729 | val_f1@0.5=0.3846 | 284.8s
+[fold1][full_plot][roberta_base] Ep 3.00/4 | loss=0.2026 | val_pr_auc=0.4822 | val_f1@0.5=0.4116 | 263.2s
+[fold1][full_plot][roberta_base] Ep 3.50/4 | loss=0.1850 | val_pr_auc=0.4858 | val_f1@0.5=0.3780 | 273.1s
+[fold1][full_plot][roberta_base] Ep 4.00/4 | loss=0.1829 | val_pr_auc=0.4836 | val_f1@0.5=0.4030 | 263.0s
+[fold1][full_plot][roberta_base] Best Val PR-AUC=0.5021 saved to outputs/stage3/fold1/full_plot/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10993.74it/s]
+[fold1][full_plot][roberta_base] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+=== Stage 3 三路上下文消融结果汇总 ===
+ fold        model      context_type  val_pr_auc  id_pr_auc  id_wrong_plot_pr_auc  susp_ood_pr_auc  susp_wrong_plot_pr_auc  susp_gold_ipw_pr_auc  marvel_ood_pr_auc  marvel_wrong_plot_pr_auc
+fold1         rbt3         text_only      0.3529     0.3849                   NaN           0.5151                     NaN                0.7367             0.2967                       NaN
+fold1         rbt3 official_synopsis      0.3362     0.4550                0.4138           0.5371                  0.5194                0.7056             0.2954                    0.3026
+fold1         rbt3         full_plot      0.3585     0.4656                0.3498           0.6044                  0.4370                0.7679             0.3804                    0.2723
+fold1 roberta_base         text_only      0.5102     0.4003                   NaN           0.6112                     NaN                0.8235             0.3732                       NaN
+fold1 roberta_base official_synopsis      0.5113     0.2973                0.3977           0.5498                  0.5147                0.6973             0.2776                    0.3381
+fold1 roberta_base         full_plot      0.5021     0.4686                0.1175           0.4766                  0.4083                0.6410             0.4186                    0.1104
+Using device: mps
+
+[fold2][official_synopsis][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 48709.19it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold2][official_synopsis][rbt3] only_second>512 trunc: train=115/7500 (1.53%), val=0/2973 (0.00%)
+[fold2][official_synopsis][rbt3] Ep 0.50/4 | loss=0.3632 | val_pr_auc=0.3362 | val_f1@0.5=0.1410 | 84.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 23.37it/s]
+[fold2][official_synopsis][rbt3] Ep 1.00/4 | loss=0.2865 | val_pr_auc=0.3936 | val_f1@0.5=0.0216 | 84.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 21.00it/s]
+[fold2][official_synopsis][rbt3] Ep 1.50/4 | loss=0.2378 | val_pr_auc=0.3892 | val_f1@0.5=0.3605 | 83.6s
+[fold2][official_synopsis][rbt3] Ep 2.00/4 | loss=0.2573 | val_pr_auc=0.3977 | val_f1@0.5=0.3922 | 77.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 29.76it/s]
+[fold2][official_synopsis][rbt3] Ep 2.50/4 | loss=0.2105 | val_pr_auc=0.3555 | val_f1@0.5=0.3325 | 74.6s
+[fold2][official_synopsis][rbt3] Ep 3.00/4 | loss=0.2051 | val_pr_auc=0.3691 | val_f1@0.5=0.3821 | 74.5s
+[fold2][official_synopsis][rbt3] Ep 3.50/4 | loss=0.1906 | val_pr_auc=0.3792 | val_f1@0.5=0.3837 | 74.8s
+[fold2][official_synopsis][rbt3] Ep 4.00/4 | loss=0.1845 | val_pr_auc=0.3667 | val_f1@0.5=0.3753 | 74.5s
+[fold2][official_synopsis][rbt3] Best Val PR-AUC=0.3977 saved to outputs/stage3/fold2/official_synopsis/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 11725.13it/s]
+[fold2][official_synopsis][rbt3] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold2][official_synopsis][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 55246.66it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold2][official_synopsis][roberta_base] only_second>512 trunc: train=115/7500 (1.53%), val=0/2973 (0.00%)
+[fold2][official_synopsis][roberta_base] Ep 0.50/4 | loss=0.3652 | val_pr_auc=0.2520 | val_f1@0.5=0.0000 | 294.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.95it/s]
+[fold2][official_synopsis][roberta_base] Ep 1.00/4 | loss=0.3018 | val_pr_auc=0.4330 | val_f1@0.5=0.0712 | 295.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.32it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.32it/s]
+[fold2][official_synopsis][roberta_base] Ep 1.50/4 | loss=0.2312 | val_pr_auc=0.4954 | val_f1@0.5=0.4354 | 290.6s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.68it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.67it/s]
+[fold2][official_synopsis][roberta_base] Ep 2.00/4 | loss=0.2511 | val_pr_auc=0.4861 | val_f1@0.5=0.5076 | 290.8s
+[fold2][official_synopsis][roberta_base] Ep 2.50/4 | loss=0.1924 | val_pr_auc=0.4730 | val_f1@0.5=0.3325 | 290.0s
+[fold2][official_synopsis][roberta_base] Ep 3.00/4 | loss=0.1928 | val_pr_auc=0.4753 | val_f1@0.5=0.4499 | 291.4s
+[fold2][official_synopsis][roberta_base] Ep 3.50/4 | loss=0.1720 | val_pr_auc=0.4746 | val_f1@0.5=0.4326 | 290.8s
+[fold2][official_synopsis][roberta_base] Ep 4.00/4 | loss=0.1731 | val_pr_auc=0.4701 | val_f1@0.5=0.4161 | 291.0s
+[fold2][official_synopsis][roberta_base] Best Val PR-AUC=0.4954 saved to outputs/stage3/fold2/official_synopsis/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11112.86it/s]
+[fold2][official_synopsis][roberta_base] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold2][full_plot][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 44741.41it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold2][full_plot][rbt3] only_second>512 trunc: train=8/7500 (0.11%), val=0/2973 (0.00%)
+[fold2][full_plot][rbt3] Ep 0.50/4 | loss=0.3514 | val_pr_auc=0.3679 | val_f1@0.5=0.2305 | 64.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 18.82it/s]
+[fold2][full_plot][rbt3] Ep 1.00/4 | loss=0.2711 | val_pr_auc=0.4887 | val_f1@0.5=0.4116 | 63.2s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 20.87it/s]
+[fold2][full_plot][rbt3] Ep 1.50/4 | loss=0.2468 | val_pr_auc=0.4791 | val_f1@0.5=0.4252 | 62.0s
+[fold2][full_plot][rbt3] Ep 2.00/4 | loss=0.2435 | val_pr_auc=0.5083 | val_f1@0.5=0.4146 | 62.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 24.51it/s]
+[fold2][full_plot][rbt3] Ep 2.50/4 | loss=0.2203 | val_pr_auc=0.4937 | val_f1@0.5=0.4804 | 62.2s
+[fold2][full_plot][rbt3] Ep 3.00/4 | loss=0.2124 | val_pr_auc=0.5064 | val_f1@0.5=0.4156 | 62.8s
+[fold2][full_plot][rbt3] Ep 3.50/4 | loss=0.1938 | val_pr_auc=0.5037 | val_f1@0.5=0.4485 | 62.8s
+[fold2][full_plot][rbt3] Ep 4.00/4 | loss=0.1882 | val_pr_auc=0.5099 | val_f1@0.5=0.4523 | 62.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 26.20it/s]
+[fold2][full_plot][rbt3] Best Val PR-AUC=0.5099 saved to outputs/stage3/fold2/full_plot/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 12678.33it/s]
+[fold2][full_plot][rbt3] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+[fold2][full_plot][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 51367.25it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold2][full_plot][roberta_base] only_second>512 trunc: train=8/7500 (0.11%), val=0/2973 (0.00%)
+[fold2][full_plot][roberta_base] Ep 0.50/4 | loss=0.4051 | val_pr_auc=0.1687 | val_f1@0.5=0.0000 | 243.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.94it/s]
+[fold2][full_plot][roberta_base] Ep 1.00/4 | loss=0.3149 | val_pr_auc=0.4458 | val_f1@0.5=0.3077 | 242.2s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.98it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.98it/s]
+[fold2][full_plot][roberta_base] Ep 1.50/4 | loss=0.2509 | val_pr_auc=0.4845 | val_f1@0.5=0.1329 | 241.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.45it/s]
+[fold2][full_plot][roberta_base] Ep 2.00/4 | loss=0.2406 | val_pr_auc=0.5561 | val_f1@0.5=0.4912 | 243.2s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.57it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.57it/s]
+[fold2][full_plot][roberta_base] Ep 2.50/4 | loss=0.2040 | val_pr_auc=0.5463 | val_f1@0.5=0.5200 | 240.6s
+[fold2][full_plot][roberta_base] Ep 3.00/4 | loss=0.1908 | val_pr_auc=0.5799 | val_f1@0.5=0.5138 | 240.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.42it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.41it/s]
+[fold2][full_plot][roberta_base] Ep 3.50/4 | loss=0.1761 | val_pr_auc=0.5721 | val_f1@0.5=0.5053 | 240.3s
+[fold2][full_plot][roberta_base] Ep 4.00/4 | loss=0.1723 | val_pr_auc=0.5672 | val_f1@0.5=0.5043 | 238.9s
+[fold2][full_plot][roberta_base] Best Val PR-AUC=0.5799 saved to outputs/stage3/fold2/full_plot/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11878.87it/s]
+[fold2][full_plot][roberta_base] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+=== Stage 3 三路上下文消融结果汇总 ===
+ fold        model      context_type  val_pr_auc  id_pr_auc  id_wrong_plot_pr_auc  susp_ood_pr_auc  susp_wrong_plot_pr_auc  susp_gold_ipw_pr_auc  marvel_ood_pr_auc  marvel_wrong_plot_pr_auc
+fold1         rbt3         text_only      0.3529     0.3849                   NaN           0.5151                     NaN                0.7367             0.2967                       NaN
+fold1         rbt3 official_synopsis      0.3362     0.4550                0.4138           0.5371                  0.5194                0.7056             0.2954                    0.3026
+fold1         rbt3         full_plot      0.3585     0.4656                0.3498           0.6044                  0.4370                0.7679             0.3804                    0.2723
+fold1 roberta_base         text_only      0.5102     0.4003                   NaN           0.6112                     NaN                0.8235             0.3732                       NaN
+fold1 roberta_base official_synopsis      0.5113     0.2973                0.3977           0.5498                  0.5147                0.6973             0.2776                    0.3381
+fold1 roberta_base         full_plot      0.5021     0.4686                0.1175           0.4766                  0.4083                0.6410             0.4186                    0.1104
+fold2         rbt3         text_only      0.4192     0.4793                   NaN           0.5161                     NaN                0.7440             0.3094                       NaN
+fold2         rbt3 official_synopsis      0.3977     0.4977                0.4646           0.5330                  0.5252                0.6939             0.3245                    0.2994
+fold2         rbt3         full_plot      0.5099     0.6297                0.4157           0.5838                  0.3976                0.7267             0.4122                    0.3095
+fold2 roberta_base         text_only      0.5827     0.5832                   NaN           0.6227                     NaN                0.8171             0.4125                       NaN
+fold2 roberta_base official_synopsis      0.4954     0.5612                0.5439           0.5080                  0.4722                0.5982             0.2955                    0.3125
+fold2 roberta_base         full_plot      0.5799     0.6406                0.4737           0.4090                  0.3424                0.4656             0.4623                    0.2341
+Using device: mps
+
+[fold3][official_synopsis][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 45527.28it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold3][official_synopsis][rbt3] only_second>512 trunc: train=15/7500 (0.20%), val=208/2973 (7.00%)
+[fold3][official_synopsis][rbt3] Ep 0.50/4 | loss=0.3916 | val_pr_auc=0.4145 | val_f1@0.5=0.1142 | 72.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 23.87it/s]
+[fold3][official_synopsis][rbt3] Ep 1.00/4 | loss=0.3084 | val_pr_auc=0.5342 | val_f1@0.5=0.3780 | 72.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 19.08it/s]
+[fold3][official_synopsis][rbt3] Ep 1.50/4 | loss=0.2703 | val_pr_auc=0.5165 | val_f1@0.5=0.3091 | 71.4s
+[fold3][official_synopsis][rbt3] Ep 2.00/4 | loss=0.2657 | val_pr_auc=0.4732 | val_f1@0.5=0.2831 | 71.8s
+[fold3][official_synopsis][rbt3] Ep 2.50/4 | loss=0.2337 | val_pr_auc=0.4509 | val_f1@0.5=0.3034 | 72.0s
+[fold3][official_synopsis][rbt3] Ep 3.00/4 | loss=0.2258 | val_pr_auc=0.4701 | val_f1@0.5=0.2970 | 72.2s
+[fold3][official_synopsis][rbt3] Ep 3.50/4 | loss=0.2035 | val_pr_auc=0.4668 | val_f1@0.5=0.3004 | 71.7s
+[fold3][official_synopsis][rbt3] Ep 4.00/4 | loss=0.2061 | val_pr_auc=0.4605 | val_f1@0.5=0.2982 | 72.5s
+[fold3][official_synopsis][rbt3] Best Val PR-AUC=0.5342 saved to outputs/stage3/fold3/official_synopsis/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 13635.73it/s]
+[fold3][official_synopsis][rbt3] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold3][official_synopsis][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 57298.45it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold3][official_synopsis][roberta_base] only_second>512 trunc: train=15/7500 (0.20%), val=208/2973 (7.00%)
+[fold3][official_synopsis][roberta_base] Ep 0.50/4 | loss=0.3938 | val_pr_auc=0.4237 | val_f1@0.5=0.0000 | 289.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.85it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.85it/s]
+[fold3][official_synopsis][roberta_base] Ep 1.00/4 | loss=0.3161 | val_pr_auc=0.6064 | val_f1@0.5=0.5095 | 282.2s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.86it/s]
+[fold3][official_synopsis][roberta_base] Ep 1.50/4 | loss=0.2594 | val_pr_auc=0.6370 | val_f1@0.5=0.5269 | 281.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.50it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.49it/s]
+[fold3][official_synopsis][roberta_base] Ep 2.00/4 | loss=0.2524 | val_pr_auc=0.6086 | val_f1@0.5=0.5226 | 282.7s
+[fold3][official_synopsis][roberta_base] Ep 2.50/4 | loss=0.2117 | val_pr_auc=0.5977 | val_f1@0.5=0.4783 | 283.2s
+[fold3][official_synopsis][roberta_base] Ep 3.00/4 | loss=0.2052 | val_pr_auc=0.6014 | val_f1@0.5=0.4930 | 283.0s
+[fold3][official_synopsis][roberta_base] Ep 3.50/4 | loss=0.1824 | val_pr_auc=0.6226 | val_f1@0.5=0.5465 | 280.7s
+[fold3][official_synopsis][roberta_base] Ep 4.00/4 | loss=0.1842 | val_pr_auc=0.6184 | val_f1@0.5=0.5357 | 284.5s
+[fold3][official_synopsis][roberta_base] Best Val PR-AUC=0.6370 saved to outputs/stage3/fold3/official_synopsis/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11461.56it/s]
+[fold3][official_synopsis][roberta_base] OOD only_second>512 trunc: 92/8163 (1.13%)
+
+[fold3][full_plot][rbt3] Loading hfl/rbt3 on mps ...
+Loading weights:   0%|          | 0/55 [00:00<?, ?it/s]Loading weights: 100%|██████████| 55/55 [00:00<00:00, 44354.30it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/rbt3
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold3][full_plot][rbt3] only_second>512 trunc: train=7/7500 (0.09%), val=0/2973 (0.00%)
+[fold3][full_plot][rbt3] Ep 0.50/4 | loss=0.3745 | val_pr_auc=0.5154 | val_f1@0.5=0.0495 | 66.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 18.80it/s]
+[fold3][full_plot][rbt3] Ep 1.00/4 | loss=0.3021 | val_pr_auc=0.5646 | val_f1@0.5=0.3748 | 65.4s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 23.03it/s]
+[fold3][full_plot][rbt3] Ep 1.50/4 | loss=0.2739 | val_pr_auc=0.5592 | val_f1@0.5=0.3642 | 64.6s
+[fold3][full_plot][rbt3] Ep 2.00/4 | loss=0.2570 | val_pr_auc=0.6082 | val_f1@0.5=0.4007 | 64.7s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 28.10it/s]
+[fold3][full_plot][rbt3] Ep 2.50/4 | loss=0.2339 | val_pr_auc=0.6160 | val_f1@0.5=0.4139 | 65.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 27.47it/s]
+[fold3][full_plot][rbt3] Ep 3.00/4 | loss=0.2251 | val_pr_auc=0.6204 | val_f1@0.5=0.4459 | 65.0s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 29.43it/s]
+[fold3][full_plot][rbt3] Ep 3.50/4 | loss=0.2035 | val_pr_auc=0.6048 | val_f1@0.5=0.3938 | 65.2s
+[fold3][full_plot][rbt3] Ep 4.00/4 | loss=0.2072 | val_pr_auc=0.6122 | val_f1@0.5=0.4260 | 64.9s
+[fold3][full_plot][rbt3] Best Val PR-AUC=0.6204 saved to outputs/stage3/fold3/full_plot/models/rbt3
+Loading weights:   0%|          | 0/57 [00:00<?, ?it/s]Loading weights: 100%|██████████| 57/57 [00:00<00:00, 11777.11it/s]
+[fold3][full_plot][rbt3] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+[fold3][full_plot][roberta_base] Loading hfl/chinese-roberta-wwm-ext on mps ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 54283.72it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: hfl/chinese-roberta-wwm-ext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[fold3][full_plot][roberta_base] only_second>512 trunc: train=7/7500 (0.09%), val=0/2973 (0.00%)
+[fold3][full_plot][roberta_base] Ep 0.50/4 | loss=0.4297 | val_pr_auc=0.2893 | val_f1@0.5=0.0000 | 251.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.28it/s]
+[fold3][full_plot][roberta_base] Ep 1.00/4 | loss=0.3265 | val_pr_auc=0.6266 | val_f1@0.5=0.2191 | 253.8s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.46it/s]
+[fold3][full_plot][roberta_base] Ep 1.50/4 | loss=0.2758 | val_pr_auc=0.6861 | val_f1@0.5=0.3950 | 252.1s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.26it/s]
+[fold3][full_plot][roberta_base] Ep 2.00/4 | loss=0.2489 | val_pr_auc=0.7127 | val_f1@0.5=0.6009 | 251.3s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.57it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.57it/s]
+[fold3][full_plot][roberta_base] Ep 2.50/4 | loss=0.2223 | val_pr_auc=0.6741 | val_f1@0.5=0.5584 | 252.5s
+[fold3][full_plot][roberta_base] Ep 3.00/4 | loss=0.2023 | val_pr_auc=0.6641 | val_f1@0.5=0.5915 | 251.7s
+[fold3][full_plot][roberta_base] Ep 3.50/4 | loss=0.1848 | val_pr_auc=0.6653 | val_f1@0.5=0.5779 | 256.0s
+[fold3][full_plot][roberta_base] Ep 4.00/4 | loss=0.1877 | val_pr_auc=0.6703 | val_f1@0.5=0.6061 | 251.7s
+[fold3][full_plot][roberta_base] Best Val PR-AUC=0.7127 saved to outputs/stage3/fold3/full_plot/models/roberta_base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11481.70it/s]
+[fold3][full_plot][roberta_base] OOD only_second>512 trunc: 75/8163 (0.92%)
+
+=== Stage 3 三路上下文消融结果汇总 ===
+ fold        model      context_type  val_pr_auc  id_pr_auc  id_wrong_plot_pr_auc  susp_ood_pr_auc  susp_wrong_plot_pr_auc  susp_gold_ipw_pr_auc  marvel_ood_pr_auc  marvel_wrong_plot_pr_auc
+fold1         rbt3         text_only      0.3529     0.3849                   NaN           0.5151                     NaN                0.7367             0.2967                       NaN
+fold1         rbt3 official_synopsis      0.3362     0.4550                0.4138           0.5371                  0.5194                0.7056             0.2954                    0.3026
+fold1         rbt3         full_plot      0.3585     0.4656                0.3498           0.6044                  0.4370                0.7679             0.3804                    0.2723
+fold1 roberta_base         text_only      0.5102     0.4003                   NaN           0.6112                     NaN                0.8235             0.3732                       NaN
+fold1 roberta_base official_synopsis      0.5113     0.2973                0.3977           0.5498                  0.5147                0.6973             0.2776                    0.3381
+fold1 roberta_base         full_plot      0.5021     0.4686                0.1175           0.4766                  0.4083                0.6410             0.4186                    0.1104
+fold2         rbt3         text_only      0.4192     0.4793                   NaN           0.5161                     NaN                0.7440             0.3094                       NaN
+fold2         rbt3 official_synopsis      0.3977     0.4977                0.4646           0.5330                  0.5252                0.6939             0.3245                    0.2994
+fold2         rbt3         full_plot      0.5099     0.6297                0.4157           0.5838                  0.3976                0.7267             0.4122                    0.3095
+fold2 roberta_base         text_only      0.5827     0.5832                   NaN           0.6227                     NaN                0.8171             0.4125                       NaN
+fold2 roberta_base official_synopsis      0.4954     0.5612                0.5439           0.5080                  0.4722                0.5982             0.2955                    0.3125
+fold2 roberta_base         full_plot      0.5799     0.6406                0.4737           0.4090                  0.3424                0.4656             0.4623                    0.2341
+fold3         rbt3         text_only      0.4882     0.1334                   NaN           0.5002                     NaN                0.7396             0.2948                       NaN
+fold3         rbt3 official_synopsis      0.5342     0.1875                0.1339           0.4902                  0.4823                0.7342             0.2512                    0.2398
+fold3         rbt3         full_plot      0.6204     0.3039                0.1384           0.5829                  0.4293                0.7712             0.3889                    0.2908
+fold3 roberta_base         text_only      0.6494     0.2405                   NaN           0.6063                     NaN                0.7683             0.3669                       NaN
+fold3 roberta_base official_synopsis      0.6370     0.1742                0.1588           0.3336                  0.3359                0.5196             0.2626                    0.2691
+fold3 roberta_base         full_plot      0.7127     0.3605                0.0781           0.4961                  0.4375                0.7196             0.4347                    0.1122
+=== Stage 3 Context Ablation CV Summary ===
+       model      context_type  n_folds  id_pr_auc_mean  susp_ood_pr_auc_mean  susp_wrong_plot_pr_auc_mean  susp_gold_ipw_pr_auc_mean  marvel_ood_pr_auc_mean
+        rbt3         text_only        3          0.3325                0.5105                          NaN                     0.7401                  0.3003
+        rbt3 official_synopsis        3          0.3801                0.5201                       0.5090                     0.7112                  0.2904
+        rbt3         full_plot        3          0.4664                0.5904                       0.4213                     0.7553                  0.3938
+roberta_base         text_only        3          0.4080                0.6134                          NaN                     0.8030                  0.3842
+roberta_base official_synopsis        3          0.3442                0.4638                       0.4410                     0.6051                  0.2786
+roberta_base         full_plot        3          0.4899                0.4606                       0.3961                     0.6087                  0.4385
+
+Saved figures to outputs/stage3/figures

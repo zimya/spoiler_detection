@@ -47,6 +47,7 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
+from spoiler_detection.losses import SoftCrossEntropyLoss, SoftFocalLoss
 from spoiler_detection.metrics import (
     compute_binary_metrics,
     find_low_fnr_threshold,
@@ -98,45 +99,21 @@ TRACK_SPECS: dict[str, TrackSpec] = {
 }
 
 
-class FocalLoss(nn.Module):
-    """二分类 Focal Loss：FL(p_t) = -alpha_t * (1 - p_t)^gamma * log(p_t)."""
-
-    def __init__(self, alpha_pos: float = 0.75, gamma: float = 2.0) -> None:
-        super().__init__()
-        self.alpha_pos = alpha_pos
-        self.alpha_neg = 1.0 - alpha_pos
-        self.gamma = gamma
-
-    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
-        log_probs = F.log_softmax(logits, dim=-1)
-        probs = torch.exp(log_probs)
-        targets_one_hot = F.one_hot(targets, num_classes=2).float()
-
-        p_t = (probs * targets_one_hot).sum(dim=-1)
-        log_p_t = (log_probs * targets_one_hot).sum(dim=-1)
-        alpha_t = torch.where(targets == 1, self.alpha_pos, self.alpha_neg)
-
-        loss = -alpha_t * torch.pow(1.0 - p_t, self.gamma) * log_p_t
-        return loss.mean()
-
-
 def build_criterion(loss_name: str, train_labels: np.ndarray, device: torch.device) -> tuple[nn.Module, float]:
-    n_pos = int((train_labels == 1).sum())
-    n_neg = int((train_labels == 0).sum())
-    ratio = n_neg / max(1, n_pos)
+    n_pos = float(train_labels.sum())
+    n_neg = float((1.0 - train_labels).sum())
+    ratio = n_neg / max(1.0, n_pos)
 
     if loss_name == "ce":
-        return nn.CrossEntropyLoss(), 1.0
+        return SoftCrossEntropyLoss(label_smoothing=0.0, pos_weight=1.0), 1.0
     if loss_name == "weighted_ce_sqrt":
         w_pos = math.sqrt(ratio)
-        w = torch.tensor([1.0, w_pos], dtype=torch.float32, device=device)
-        return nn.CrossEntropyLoss(weight=w), w_pos
+        return SoftCrossEntropyLoss(label_smoothing=0.0, pos_weight=w_pos), w_pos
     if loss_name == "weighted_ce_full":
         w_pos = ratio
-        w = torch.tensor([1.0, w_pos], dtype=torch.float32, device=device)
-        return nn.CrossEntropyLoss(weight=w), w_pos
+        return SoftCrossEntropyLoss(label_smoothing=0.0, pos_weight=w_pos), w_pos
     if loss_name == "focal":
-        return FocalLoss(alpha_pos=0.75, gamma=2.0), 0.75
+        return SoftFocalLoss(alpha_pos=0.75, gamma=2.0), 0.75
     raise ValueError(f"Unknown loss_name: {loss_name}")
 
 
@@ -157,7 +134,7 @@ def get_device() -> torch.device:
 
 
 class FlexDataset(Dataset):
-    def __init__(self, reviews: list[str], plots: list[str] | None, labels: list[int] | None = None) -> None:
+    def __init__(self, reviews: list[str], plots: list[str] | None, labels: list[float] | None = None) -> None:
         self.reviews = reviews
         self.plots = plots
         self.labels = labels
@@ -170,7 +147,7 @@ class FlexDataset(Dataset):
         if self.plots is not None:
             item["plot"] = self.plots[idx]
         if self.labels is not None:
-            item["label"] = int(self.labels[idx])
+            item["label"] = float(self.labels[idx])
         return item
 
 
@@ -196,7 +173,7 @@ def make_collate_fn(tokenizer, max_length: int, use_plot: bool):
                 return_tensors="pt",
             )
         if "label" in batch[0]:
-            enc["labels"] = torch.tensor([int(x["label"]) for x in batch], dtype=torch.long)
+            enc["labels"] = torch.tensor([float(x["label"]) for x in batch], dtype=torch.float32)
         return enc
 
     return collate
@@ -244,7 +221,8 @@ def train_one_run(
     set_seed(seed)
     train_reviews = train_df["comment"].astype(str).tolist()
     train_plots = [plot_map[str(m)] for m in train_df["movie_name_cn"]] if track.use_plot else None
-    train_labels = train_df["is_spoiler"].to_numpy(dtype=int)
+    label_col = "soft_label" if "soft_label" in train_df.columns else "is_spoiler"
+    train_labels = train_df[label_col].to_numpy(dtype=float)
 
     val_reviews = val_df["comment"].astype(str).tolist()
     val_plots = [plot_map[str(m)] for m in val_df["movie_name_cn"]] if track.use_plot else None

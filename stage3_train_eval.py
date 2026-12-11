@@ -39,6 +39,7 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
+from spoiler_detection.losses import SoftCrossEntropyLoss
 from spoiler_detection.metrics import (
     compute_binary_metrics,
     find_low_fnr_threshold,
@@ -116,7 +117,7 @@ def get_device() -> torch.device:
 
 
 class PairDataset(Dataset):
-    def __init__(self, reviews: list[str], plots: list[str], labels: list[int] | None = None) -> None:
+    def __init__(self, reviews: list[str], plots: list[str], labels: list[float] | None = None) -> None:
         self.reviews = reviews
         self.plots = plots
         self.labels = labels
@@ -127,7 +128,7 @@ class PairDataset(Dataset):
     def __getitem__(self, idx: int) -> dict[str, object]:
         item: dict[str, object] = {"review": self.reviews[idx], "plot": self.plots[idx]}
         if self.labels is not None:
-            item["label"] = int(self.labels[idx])
+            item["label"] = float(self.labels[idx])
         return item
 
 
@@ -144,7 +145,7 @@ def make_pair_collate_fn(tokenizer, max_length: int):
             return_tensors="pt",
         )
         if "label" in batch[0]:
-            enc["labels"] = torch.tensor([int(x["label"]) for x in batch], dtype=torch.long)
+            enc["labels"] = torch.tensor([float(x["label"]) for x in batch], dtype=torch.float32)
         return enc
 
     return collate
@@ -229,11 +230,12 @@ def train_pair_transformer(
     print(f"\n[{fold}][{context_type}][{spec.key}] Loading {spec.model_name} on {device} ...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(spec.model_name)
     model = AutoModelForSequenceClassification.from_pretrained(spec.model_name, num_labels=2).to(device)
-    criterion = nn.CrossEntropyLoss(label_smoothing=spec.label_smoothing)
+    criterion = SoftCrossEntropyLoss(label_smoothing=spec.label_smoothing)
 
     train_reviews = train_df["comment"].astype(str).tolist()
     train_plots = [plot_map[str(m)] for m in train_df["movie_name_cn"]]
-    train_labels = train_df["is_spoiler"].astype(int).tolist()
+    label_col = "soft_label" if "soft_label" in train_df.columns else "is_spoiler"
+    train_labels = train_df[label_col].astype(float).tolist()
 
     val_reviews = val_df["comment"].astype(str).tolist()
     val_plots = [plot_map[str(m)] for m in val_df["movie_name_cn"]]
