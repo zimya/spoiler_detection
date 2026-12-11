@@ -41,12 +41,15 @@ spoiler_detection/
 
 ## 2. Environment Setup
 
-Python `>= 3.14` is configured via `uv` in `.venv`. Training automatically uses Apple Silicon MPS (`mps`) if available, otherwise CUDA (`cuda`) or CPU (`cpu`).
+This repository uses [uv](https://docs.astral.sh/uv/) with `.python-version` (`3.14`), `pyproject.toml`, and `uv.lock`. Creating the virtual environment and installing all dependencies (including the local `spoiler_detection` package in editable mode) requires a single command:
 
-Required packages beyond `pyproject.toml` for modeling and plotting:
-- `torch`, `transformers`, `datasets`, `accelerate`, `scikit-learn`, `captum`, `matplotlib`, `joblib`, `pydantic`, `tqdm`, `scipy`
+```bash
+uv sync
+```
 
-Use `.venv/bin/python` (prefixing `PYTHONUNBUFFERED=1` is recommended for long GPU runs to stream epoch logs in real time).
+*(If `uv` is not installed, install Python `>= 3.14` and run `pip install -e .` inside a virtual environment.)*
+
+Training automatically uses Apple Silicon MPS (`mps`) if available, otherwise CUDA (`cuda`) or CPU (`cpu`). Run scripts via `uv run python ...` or `.venv/bin/python ...` (prefixing `PYTHONUNBUFFERED=1` is recommended for long GPU runs to stream epoch logs in real time).
 
 ---
 

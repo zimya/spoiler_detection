@@ -1,8 +1,20 @@
 # Plot-Aware Spoiler Detection for Chinese Movie Reviews
 
-## Reproduction
+## Environment
 
-[REPRODUCE.md](REPRODUCE.md)
+Requires [uv](https://docs.astral.sh/uv/)
+
+```bash
+uv sync
+
+# Quick verification
+.venv/bin/python stage1_prepare.py
+.venv/bin/python stage1_train_eval.py --models tfidf_lr
+```
+
+## Full Reproduction
+
+See [REPRODUCE.md](REPRODUCE.md) for the complete Stage 0–4 pipeline, data prerequisites, and commands.
 
 ## Paper PDF
 
