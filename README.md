@@ -1,1 +1,1 @@
-# 中文剧透文本识别
+# Plot-Aware Spoiler Detection for Chinese Movie Reviews

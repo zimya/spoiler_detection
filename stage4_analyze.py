@@ -53,6 +53,7 @@ def setup_chinese_font() -> None:
         "DejaVu Sans",
     ]
     plt.rcParams["axes.unicode_minus"] = False
+    plt.rcParams["svg.fonttype"] = "path"
 
 
 def compute_cv_summary(summary_df: pd.DataFrame) -> pd.DataFrame:
@@ -165,7 +166,7 @@ def plot_threshold_tradeoff(out_dir: Path, fig_dir: Path) -> None:
         ax_th.grid(alpha=0.25)
 
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage4_threshold_tradeoff.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage4_threshold_tradeoff.svg", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -200,7 +201,7 @@ def plot_loss_comparison(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir:
             ax.legend(frameon=False, fontsize=8.5, loc="upper left")
             ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage4_fold1_loss_comparison.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage4_fold1_loss_comparison.svg", bbox_inches="tight")
         plt.close(fig)
 
     # 3-Fold CV chart if available
@@ -236,7 +237,7 @@ def plot_loss_comparison(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir:
             ax.set_title(title)
             ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage4_3fold_loss_comparison.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage4_3fold_loss_comparison.svg", bbox_inches="tight")
         plt.close(fig)
 
 

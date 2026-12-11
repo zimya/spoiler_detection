@@ -49,6 +49,7 @@ def setup_chinese_font() -> None:
         "DejaVu Sans",
     ]
     plt.rcParams["axes.unicode_minus"] = False
+    plt.rcParams["svg.fonttype"] = "path"
 
 
 def plot_model_comparison(summary_df: pd.DataFrame, fig_dir: Path) -> None:
@@ -107,7 +108,7 @@ def plot_model_comparison(summary_df: pd.DataFrame, fig_dir: Path) -> None:
     axes[2].grid(axis="y", alpha=0.25)
 
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage1_model_comparison.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage1_model_comparison.svg", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -140,7 +141,7 @@ def plot_pr_curves(test_preds: pd.DataFrame, cf_preds: pd.DataFrame, fig_dir: Pa
         ax.legend(frameon=False, fontsize=8.5, loc="lower left")
 
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage1_pr_curves.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage1_pr_curves.svg", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -280,14 +281,16 @@ def plot_captum_heatmaps(
             dtype=float,
         )
 
-        ax.imshow(mat, cmap="coolwarm", vmin=-1.0, vmax=1.0, aspect="auto")
-        ax.set_xticks(np.arange(max_tok))
+        ax.pcolormesh(mat, cmap="coolwarm", vmin=-1.0, vmax=1.0, shading="flat", edgecolors="none")
+        ax.set_xlim(0, max_tok)
+        ax.set_ylim(n_models, 0)
+        ax.set_xticks(np.arange(max_tok) + 0.5)
         ax.set_xticklabels(tokens_disp, fontsize=8, rotation=0)
         y_labels = [
             f"{MODEL_LABELS[m]}\n(p={attr_by_model[m][idx]['prob_spoiler']:.2f})"
             for m in transformer_keys
         ]
-        ax.set_yticks(np.arange(n_models))
+        ax.set_yticks(np.arange(n_models) + 0.5)
         ax.set_yticklabels(y_labels, fontsize=8.5)
         ax.set_title(
             f"[{row['cf_id']}] {row['category']} (gold={row['label']}, cue={row['cue']}) — {row['comment'][:52]}",
@@ -296,7 +299,7 @@ def plot_captum_heatmaps(
         )
 
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage1_captum_attributions.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage1_captum_attributions.svg", bbox_inches="tight")
     plt.close(fig)
 
 

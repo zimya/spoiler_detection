@@ -11,3 +11,4 @@ data/
 .venv
 outputs/
 .DS_Store
+outputs_old_medium/

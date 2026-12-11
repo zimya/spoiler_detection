@@ -42,6 +42,7 @@ def setup_chinese_font() -> None:
         "DejaVu Sans",
     ]
     plt.rcParams["axes.unicode_minus"] = False
+    plt.rcParams["svg.fonttype"] = "path"
 
 
 def compute_cv_summary(summary_df: pd.DataFrame) -> pd.DataFrame:
@@ -112,7 +113,7 @@ def plot_fold1_and_cv(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir: Pa
         axes[1].grid(axis="y", alpha=0.25)
 
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage2_fixed_comparison.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage2_fixed_comparison.svg", bbox_inches="tight")
         plt.close(fig)
 
     # 3-Fold CV chart for models with n_folds >= 2
@@ -161,7 +162,7 @@ def plot_fold1_and_cv(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir: Pa
         ax.legend(frameon=False, fontsize=8.5, loc="upper left")
         ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage2_3fold_cv.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage2_3fold_cv.svg", bbox_inches="tight")
         plt.close(fig)
 
 
@@ -192,7 +193,7 @@ def plot_per_movie_ood(pm_df: pd.DataFrame, fig_dir: Path) -> None:
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage2_per_movie_ood.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage2_per_movie_ood.svg", bbox_inches="tight")
     plt.close(fig)
 
 

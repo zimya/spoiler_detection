@@ -47,6 +47,7 @@ def setup_chinese_font() -> None:
         "DejaVu Sans",
     ]
     plt.rcParams["axes.unicode_minus"] = False
+    plt.rcParams["svg.fonttype"] = "path"
 
 
 def compute_cv_summary(summary_df: pd.DataFrame) -> pd.DataFrame:
@@ -116,7 +117,7 @@ def plot_ablation(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir: Path) 
             ax.legend(frameon=False, fontsize=8.5, loc="upper left")
             ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage3_fold1_ablation.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage3_fold1_ablation.svg", bbox_inches="tight")
         plt.close(fig)
 
     # 2) 3-Fold CV comparison if n_folds >= 2
@@ -162,7 +163,7 @@ def plot_ablation(summary_df: pd.DataFrame, cv_df: pd.DataFrame, fig_dir: Path) 
             ax.legend(frameon=False, fontsize=8.5, loc="upper left")
             ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
-        fig.savefig(fig_dir / "stage3_3fold_ablation.png", bbox_inches="tight")
+        fig.savefig(fig_dir / "stage3_3fold_ablation.svg", bbox_inches="tight")
         plt.close(fig)
 
 
@@ -196,7 +197,7 @@ def plot_wrong_plot_check(summary_df: pd.DataFrame, fig_dir: Path) -> None:
         ax.legend(frameon=False, fontsize=8.5, loc="upper left")
         ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    fig.savefig(fig_dir / "stage3_wrong_plot_check.png", bbox_inches="tight")
+    fig.savefig(fig_dir / "stage3_wrong_plot_check.svg", bbox_inches="tight")
     plt.close(fig)
 
 
