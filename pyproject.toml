@@ -3,6 +3,8 @@ name = "spoiler-detection"
 version = "0.1.0"
 description = "Plot-aware spoiler detection pipeline for Chinese short movie reviews (DATASCI 507 Final Project)"
 readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "zimya", email = "57585727+zimya@users.noreply.github.com" }
 ]
